@@ -220,6 +220,23 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 
 <style>
+/* ══ Home categories ══ */
+.ksc{margin:4px 16px 14px;padding:0;background:transparent;border:0;box-shadow:none}
+.ksc-title{margin:0 0 12px;font-size:.95rem;font-weight:700;color:var(--gray900,#0F172A);letter-spacing:-.01em}
+.ksc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px}
+.ksc .cat-chip.ksc-item{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;min-width:0;-webkit-tap-highlight-color:transparent}
+.ksc-circle{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#1E293B;background:#F4F1EA;transition:transform .15s ease,background .15s ease}
+.ksc-label{font-size:.76rem;font-weight:600;color:#334155;text-align:center;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ksc .cat-chip.ksc-item:active .ksc-circle{transform:scale(.94);background:#EDE6D6}
+@media (hover:hover){.ksc .cat-chip.ksc-item:hover .ksc-circle{background:#EDE6D6}}
+.ksc .cat-chip.ksc-item:focus-visible .ksc-circle{outline:2px solid #F59E0B;outline-offset:2px}
+@media(min-width:600px){.ksc-grid{grid-template-columns:repeat(9,1fr)}}
+.kcp-intro{padding:4px 16px 12px}
+.kcp-intro h1{font-size:1.25rem;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
+.kcp-intro p{margin:0;font-size:.8rem;color:var(--gray500,#64748B)}
+.ks-banner{padding:0 16px}
+</style>
+<style>
 /* ══ Spotlight: "Featured in Kashmir" premium carousel ══ */
 .spotlight-section.ksf{background:linear-gradient(180deg,#14110A 0%,#1F1A0E 100%);padding:16px 0 14px;margin:6px 0 10px;position:relative}
 .ksf-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px 12px}
@@ -515,32 +532,33 @@
       <h1>Discover Kashmir<br/><span>Hotels, Resorts &amp; Travel</span> 🏔️</h1>
       <p>Kashmir Stay – Trusted travel listings for Srinagar, Gulmarg, Pahalgam, Sonamarg &amp; all of J&amp;K</p>
 
-      <!-- ══ ADVERTISEMENT BANNER SLIDER ══ -->
-      <div id="updates-slider-wrap" style="display:none">
-        <div id="updates-track"></div>
-        <div id="updates-dots"></div>
-      </div>
-
       <div class="search-bar" id="home-search-bar" onclick="navTo('search')" role="search" aria-label="Search Kashmir travel agencies and resorts">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input type="text" placeholder="Search travel agencies, resorts, tours…" readonly aria-label="Search Kashmir travel agencies"/>
       </div>
     </div>
 
-    <!-- SEO: H2 section header -->
-    <div style="margin:8px 0 4px">
-      <div style="padding:0 16px;margin-bottom:8px">
-        <h2 class="section-title" style="font-size:.9rem">Browse by Category</h2>
+    <!-- ══ CATEGORIES: white box, round emoji circles ══ -->
+    <section class="ksc" aria-labelledby="ksc-title">
+      <h2 class="ksc-title" id="ksc-title">Browse by Category</h2>
+      <div class="ksc-grid" role="list" aria-label="Kashmir travel categories">
+        <button type="button" class="cat-chip ksc-item" data-cat="Travel Agency" onclick="ksOpenCat(this,'Travel Agency')" role="listitem"><span class="ksc-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7.5" width="16" height="12" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2"/><path d="M4 12.5h16"/><path d="M10.5 12.5v1.5h3v-1.5"/></svg></span><span class="ksc-label">Travel Agency</span></button>
+        <button type="button" class="cat-chip ksc-item" data-cat="Hotel" onclick="ksOpenCat(this,'Hotel')" role="listitem"><span class="ksc-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21"/><path d="M3 21h18"/><path d="M9 7h1.5M13.5 7H15M9 11h1.5M13.5 11H15"/><path d="M10 21v-4.5h4V21"/></svg></span><span class="ksc-label">Hotels</span></button>
+        <button type="button" class="cat-chip ksc-item" data-cat="Resort" onclick="ksOpenCat(this,'Resort')" role="listitem"><span class="ksc-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6.5-9 4 5.5 2.5-3.5L21 20z"/><circle cx="16.5" cy="6.5" r="2.5"/></svg></span><span class="ksc-label">Resorts</span></button>
+        <button type="button" class="cat-chip ksc-item" data-cat="Shikara" onclick="ksOpenCat(this,'Shikara')" role="listitem"><span class="ksc-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13.5c3 2.5 16 2.5 19 0l-1.5 3.5H4z"/><path d="M8 13.8V9h8v4.8"/><path d="M7 9l5-3 5 3"/><path d="M3 20.5c1.5-.8 3-.8 4.5 0s3 .8 4.5 0 3-.8 4.5 0 3 .8 4.5 0"/></svg></span><span class="ksc-label">Shikara</span></button>
+        <button type="button" class="cat-chip ksc-item" data-cat="Houseboat" onclick="ksOpenCat(this,'Houseboat')" role="listitem"><span class="ksc-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 15h19l-2 3.5h-15z"/><path d="M5 15V9.5h14V15"/><path d="M4 9.5L12 5l8 4.5"/><path d="M8 12h2M14 12h2"/><path d="M3 21c1.5-.8 3-.8 4.5 0s3 .8 4.5 0 3-.8 4.5 0 3 .8 4.5 0"/></svg></span><span class="ksc-label">Houseboats</span></button>
+        <button type="button" class="cat-chip ksc-item" data-cat="Guest House" onclick="ksOpenCat(this,'Guest House')" role="listitem"><span class="ksc-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5L12 4l8.5 6.5"/><path d="M5.5 9v11.5h13V9"/><path d="M10 20.5V15h4v5.5"/></svg></span><span class="ksc-label">Guest House</span></button>
+        <button type="button" class="cat-chip ksc-item" data-cat="Homestay" onclick="ksOpenCat(this,'Homestay')" role="listitem"><span class="ksc-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5L12 4l8.5 6.5"/><path d="M5.5 9v11.5h13V9"/><path d="M12 17.5s-3-1.8-3-3.7a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.9-3 3.7-3 3.7z"/></svg></span><span class="ksc-label">Homestay</span></button>
+        <button type="button" class="cat-chip ksc-item" data-cat="Taxi Service" onclick="ksOpenCat(this,'Taxi Service')" role="listitem"><span class="ksc-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16.5V12l1.8-4.5A1.5 1.5 0 0 1 8.2 6.5h7.6a1.5 1.5 0 0 1 1.4 1l1.8 4.5v4.5"/><rect x="3.5" y="12" width="17" height="5" rx="1.5"/><path d="M6 17v2M18 17v2"/><circle cx="7.5" cy="14.5" r=".9"/><circle cx="16.5" cy="14.5" r=".9"/><path d="M10 4.5h4"/></svg></span><span class="ksc-label">Taxi</span></button>
+        <button type="button" class="cat-chip ksc-item" data-cat="Skiing" onclick="ksOpenCat(this,'Skiing')" role="listitem"><span class="ksc-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/></svg></span><span class="ksc-label">Skiing</span></button>
       </div>
-      <div class="cat-scroll" id="cat-scroll" role="list" aria-label="Kashmir travel categories">
-        <div class="cat-chip active" data-cat="all" onclick="filterCat(this,'all')" role="listitem"><div class="cat-icon">🏔️</div><div class="cat-label">All</div></div>
-        <div class="cat-chip" data-cat="Travel Agency" onclick="filterCat(this,'Travel Agency')" role="listitem"><div class="cat-icon">🚗</div><div class="cat-label">Travel</div></div>
-        <div class="cat-chip" data-cat="Resort" onclick="filterCat(this,'Resort')" role="listitem"><div class="cat-icon">🏨</div><div class="cat-label">Resorts</div></div>
-        <div class="cat-chip" data-cat="Hotel" onclick="filterCat(this,'Hotel')" role="listitem"><div class="cat-icon">🏩</div><div class="cat-label">Hotels</div></div>
-        <div class="cat-chip" data-cat="Houseboat" onclick="filterCat(this,'Houseboat')" role="listitem"><div class="cat-icon">🛶</div><div class="cat-label">Houseboats</div></div>
-        <div class="cat-chip" data-cat="Shikara" onclick="filterCat(this,'Shikara')" role="listitem"><div class="cat-icon">🚤</div><div class="cat-label">Shikara</div></div>
-        <div class="cat-chip" data-cat="Skiing" onclick="filterCat(this,'Skiing')" role="listitem"><div class="cat-icon">⛷️</div><div class="cat-label">Skiing</div></div>
-        <div class="cat-chip" data-cat="Guest House" onclick="filterCat(this,'Guest House')" role="listitem"><div class="cat-icon">🏡</div><div class="cat-label">Guest House</div></div>
+    </section>
+
+    <!-- ══ ADVERTISEMENT BANNER SLIDER (from admin panel) ══ -->
+    <div class="ks-banner">
+      <div id="updates-slider-wrap" style="display:none">
+        <div id="updates-track"></div>
+        <div id="updates-dots"></div>
       </div>
     </div>
 
@@ -560,7 +578,7 @@
 
     <div class="section">
       <div class="section-header">
-        <h2 class="section-title">🏆 Top Kashmir Stay Listings</h2>
+        <h2 class="section-title">All Kashmir Stay Listings</h2>
       </div>
       <div id="home-biz-list" role="list" aria-label="Kashmir Stay listings – local businesses in Srinagar Kashmir J&K">
         <div class="empty-state"><div class="empty-icon" style="display:flex;align-items:center;justify-content:center;color:var(--gray300)"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg></div><h3>No Kashmir Stays yet</h3><p>Be the first to create your Kashmir Stay in Srinagar!</p></div>
@@ -571,6 +589,15 @@
       <strong style="color:var(--gray500)">Kashmir Stay · Kashmir Tourism Platform</strong><br/>
        Discover the best hotels, luxury houseboats, resorts, homestays, travel guides, taxi services and local experiences across Jammu &amp; Kashmir. Explore Srinagar, Gulmarg, Pahalgam, Sonamarg, Doodhpathri and more with verified reviews and trusted recommendations for travelers.
     </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: CATEGORY (opened from the home category circles) ══ -->
+<div id="page-cat" class="page" role="main">
+  <header class="top-header"><button class="back-btn" onclick="navBack()" aria-label="Go back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button><div class="title" id="kcp-title">Category</div><div class="spacer"></div></header>
+  <div class="scroll-body">
+    <div class="kcp-intro"><h1 id="kcp-h1">Category</h1><p id="kcp-count">Verified listings across Kashmir</p></div>
+    <div class="section" style="padding-top:0"><div id="cat-biz-list" role="list"></div></div>
   </div>
 </div>
 
@@ -3081,6 +3108,24 @@ function ksRerenderHome() {
 }
 window.ksRerenderHome = ksRerenderHome;
 function filterBiz(list, cat) { return cat==='all' ? list : list.filter(b => b.type===cat); }
+// Home category circles: each one opens its own page (Hotels, Resorts…)
+let _ksCat = null;
+function ksRenderCat() {
+  if (!_ksCat) return;
+  const list = filterBiz(window.allBizData || allBizData || [], _ksCat.cat);
+  renderBizList('cat-biz-list', list);
+  const c = document.getElementById('kcp-count');
+  if (c) c.textContent = list.length ? list.length + (list.length === 1 ? ' verified listing' : ' verified listings') + ' in Kashmir' : 'Verified listings across Kashmir';
+}
+function ksOpenCat(el, cat) {
+  const label = el ? (el.querySelector('.ksc-label') || el).textContent.trim() : cat;
+  _ksCat = { cat, label };
+  document.getElementById('kcp-title').textContent = label;
+  document.getElementById('kcp-h1').textContent = label + ' in Kashmir';
+  ksRenderCat();
+  navTo('cat');
+  const sb = document.querySelector('#page-cat .scroll-body'); if (sb) sb.scrollTop = 0;
+}
 function filterCat(el, cat) {
   document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
   el.classList.add('active'); currentCatFilter = cat;
@@ -3115,6 +3160,7 @@ function getVerifyBadgeHtml(b) {
 }
 
 function renderBizList(containerId, bizList) {
+  if (containerId === 'home-biz-list' && _ksCat && currentPage === 'cat') setTimeout(ksRenderCat, 0);
   const container = document.getElementById(containerId);
   if (!bizList?.length) { container.innerHTML='<div class="empty-state"><div class="empty-icon" style="display:flex;align-items:center;justify-content:center;color:var(--gray300)"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg></div><h3>No Kashmir Stays found</h3><p>Be the first to create your Kashmir Stay in Srinagar!</p></div>'; return; }
   const cards = bizList.map(b => {
