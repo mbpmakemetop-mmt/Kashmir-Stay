@@ -230,11 +230,10 @@
 .ksc .cat-chip.ksc-item:active .ksc-circle{transform:scale(.94);background:#EDE6D6}
 @media (hover:hover){.ksc .cat-chip.ksc-item:hover .ksc-circle{background:#EDE6D6}}
 .ksc .cat-chip.ksc-item:focus-visible .ksc-circle{outline:2px solid #F59E0B;outline-offset:2px}
-@media(min-width:600px){.ksc-grid{grid-template-columns:repeat(9,1fr)}}
+
 .kcp-intro{padding:4px 16px 12px}
 .kcp-intro h1{font-size:1.25rem;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
 .kcp-intro p{margin:0;font-size:.8rem;color:var(--gray500,#64748B)}
-.ks-banner{padding:0 16px}
 </style>
 <style>
 /* ══ Spotlight: "Featured in Kashmir" premium carousel ══ */
@@ -532,6 +531,12 @@
       <h1>Discover Kashmir<br/><span>Hotels, Resorts &amp; Travel</span> 🏔️</h1>
       <p>Kashmir Stay – Trusted travel listings for Srinagar, Gulmarg, Pahalgam, Sonamarg &amp; all of J&amp;K</p>
 
+      <!-- ══ ADVERTISEMENT BANNER SLIDER (from admin panel) ══ -->
+      <div id="updates-slider-wrap" style="display:none">
+        <div id="updates-track"></div>
+        <div id="updates-dots"></div>
+      </div>
+
       <div class="search-bar" id="home-search-bar" onclick="navTo('search')" role="search" aria-label="Search Kashmir travel agencies and resorts">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input type="text" placeholder="Search travel agencies, resorts, tours…" readonly aria-label="Search Kashmir travel agencies"/>
@@ -553,14 +558,6 @@
         <button type="button" class="cat-chip ksc-item" data-cat="Skiing" onclick="ksOpenCat(this,'Skiing')" role="listitem"><span class="ksc-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/></svg></span><span class="ksc-label">Skiing</span></button>
       </div>
     </section>
-
-    <!-- ══ ADVERTISEMENT BANNER SLIDER (from admin panel) ══ -->
-    <div class="ks-banner">
-      <div id="updates-slider-wrap" style="display:none">
-        <div id="updates-track"></div>
-        <div id="updates-dots"></div>
-      </div>
-    </div>
 
   <!-- ══ SPOTLIGHT SECTION ══ -->
     <section class="spotlight-section ksf" id="spotlight-section" style="display:none" aria-label="Featured businesses">
