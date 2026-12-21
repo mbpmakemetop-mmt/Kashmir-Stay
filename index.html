@@ -225,12 +225,38 @@
 .ksc-title{margin:0 0 12px;font-size:.95rem;font-weight:700;color:var(--gray900,#0F172A);letter-spacing:-.01em}
 .ksc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px}
 .ksc .cat-chip.ksc-item{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;min-width:0;-webkit-tap-highlight-color:transparent}
-.ksc-circle{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#1E293B;background:#F4F1EA;transition:transform .15s ease,background .15s ease}
+.ksc-circle{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#1E293B;background:#F4F1EA;border:3px solid #F5A623;box-sizing:border-box;transition:transform .15s ease,background .15s ease}
 .ksc-label{font-size:.76rem;font-weight:600;color:#334155;text-align:center;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ksc .cat-chip.ksc-item:active .ksc-circle{transform:scale(.94);background:#EDE6D6}
 @media (hover:hover){.ksc .cat-chip.ksc-item:hover .ksc-circle{background:#EDE6D6}}
 .ksc .cat-chip.ksc-item:focus-visible .ksc-circle{outline:2px solid #F59E0B;outline-offset:2px}
 
+/* ══ Home extras: destinations, packages, rooms ══ */
+.khx{margin:6px 0 18px}
+.khx-head{padding:0 16px;margin-bottom:10px}
+.khx-title{margin:0;font-size:1rem;font-weight:700;color:#0F172A;letter-spacing:-.01em}
+.khx-sub{display:block;margin-top:2px;font-size:.76rem;color:#64748B}
+.khx-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:2px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.khx-rail::-webkit-scrollbar{display:none}
+.khx-dest{all:unset;box-sizing:border-box;flex:0 0 132px;height:168px;border-radius:16px;position:relative;overflow:hidden;scroll-snap-align:start;cursor:pointer;background:#1E293B center/cover no-repeat}
+.khx-dest::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,0) 35%,rgba(15,23,42,.82) 100%)}
+.khx-dest span{position:absolute;left:12px;right:12px;bottom:12px;z-index:1;color:#fff}
+.khx-dest b{display:block;font-size:.95rem;font-weight:700}
+.khx-dest small{display:block;font-size:.7rem;opacity:.85;margin-top:2px}
+.khx-dest:active{transform:scale(.98)}
+.khx-card{flex:0 0 230px;scroll-snap-align:start;background:#fff;border:1px solid #E8ECF0;border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.khx-card:active{transform:scale(.99)}
+.khx-img{position:relative;aspect-ratio:16/10;background:#F1F5F9;overflow:hidden}
+.khx-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.khx-tag{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.94);color:#0F172A;font-size:.66rem;font-weight:700;padding:3px 8px;border-radius:999px}
+.khx-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.khx-name{font-size:.86rem;font-weight:700;color:#0F172A;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.khx-by{font-size:.72rem;color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.khx-price{margin-top:auto;padding-top:6px;font-size:.78rem;color:#475569}
+.khx-price b{font-size:.95rem;color:#0F172A}
+.khx-skel{flex:0 0 230px;height:220px;border-radius:16px}
+.ks-tip{background:#FFF8E6;border-left:4px solid #F5A623;border-radius:0 10px 10px 0;padding:10px 12px;font-size:.8rem;color:#3F3A2E;line-height:1.4}
+.ks-tip b{color:#B26A00}
 .kcp-intro{padding:4px 16px 12px}
 .kcp-intro h1{font-size:1.25rem;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
 .kcp-intro p{margin:0;font-size:.8rem;color:var(--gray500,#64748B)}
@@ -541,6 +567,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input type="text" placeholder="Search travel agencies, resorts, tours…" readonly aria-label="Search Kashmir travel agencies"/>
       </div>
+      <div class="ks-tip" style="margin-top:10px"><b>Tip:</b> Book your full Kashmir trip through a travel agent.</div>
     </div>
 
     <!-- ══ CATEGORIES: white box, round emoji circles ══ -->
@@ -573,6 +600,24 @@
       <div class="ksf-dots" id="ksf-dots"></div>
     </section>
 
+    <!-- ══ EXPLORE BY DESTINATION ══ -->
+    <section class="khx" id="khx-dest">
+      <div class="khx-head"><h2 class="khx-title">Explore Kashmir</h2><span class="khx-sub">Pick a place, find a travel agency for it</span></div>
+      <div class="khx-rail" id="khx-dest-rail"></div>
+    </section>
+
+    <!-- ══ POPULAR TOUR PACKAGES ══ -->
+    <section class="khx" id="khx-pk" style="display:none">
+      <div class="khx-head"><h2 class="khx-title">Popular Tour Packages</h2><span class="khx-sub">From verified Kashmir travel agencies</span></div>
+      <div class="khx-rail" id="khx-pk-rail"></div>
+    </section>
+
+    <!-- ══ ROOMS & HOUSEBOATS ══ -->
+    <section class="khx" id="khx-rm" style="display:none">
+      <div class="khx-head"><h2 class="khx-title">Rooms &amp; Houseboats</h2><span class="khx-sub">Prices per night, straight from the owners</span></div>
+      <div class="khx-rail" id="khx-rm-rail"></div>
+    </section>
+
     <div class="section">
       <div class="section-header">
         <h2 class="section-title">All Kashmir Stay Listings</h2>
@@ -594,6 +639,7 @@
   <header class="top-header"><button class="back-btn" onclick="navBack()" aria-label="Go back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button><div class="title" id="kcp-title">Category</div><div class="spacer"></div></header>
   <div class="scroll-body">
     <div class="kcp-intro"><h1 id="kcp-h1">Category</h1><p id="kcp-count">Verified listings across Kashmir</p></div>
+    <div id="kcp-tip" style="display:none;padding:0 16px 12px"><div class="ks-tip"><b>Tip:</b> Book your full Kashmir trip through a travel agent.</div></div>
     <div class="section" style="padding-top:0"><div id="cat-biz-list" role="list"></div></div>
   </div>
 </div>
@@ -3105,24 +3151,94 @@ function ksRerenderHome() {
 }
 window.ksRerenderHome = ksRerenderHome;
 function filterBiz(list, cat) { return cat==='all' ? list : list.filter(b => b.type===cat); }
-// Home category circles: each one opens its own page (Hotels, Resorts…)
+// Home category circles + destination cards: each one opens its own listing page
 let _ksCat = null;
 function ksRenderCat() {
   if (!_ksCat) return;
-  const list = filterBiz(window.allBizData || allBizData || [], _ksCat.cat);
+  const all = window.allBizData || allBizData || [];
+  const list = _ksCat.filter ? all.filter(_ksCat.filter) : filterBiz(all, _ksCat.cat);
   renderBizList('cat-biz-list', list);
   const c = document.getElementById('kcp-count');
-  if (c) c.textContent = list.length ? list.length + (list.length === 1 ? ' verified listing' : ' verified listings') + ' in Kashmir' : 'Verified listings across Kashmir';
+  if (c) c.textContent = list.length ? list.length + (list.length === 1 ? ' verified listing' : ' verified listings') : 'Verified listings across Kashmir';
+}
+function ksOpenList(opts) {
+  _ksCat = opts;
+  document.getElementById('kcp-title').textContent = opts.label;
+  document.getElementById('kcp-h1').textContent = opts.h1 || (opts.label + ' in Kashmir');
+  ksRenderCat();
+  navTo('cat');
+  const tip = document.getElementById('kcp-tip'); if (tip) tip.style.display = opts.tip ? '' : 'none';
+  const sb = document.querySelector('#page-cat .scroll-body'); if (sb) sb.scrollTop = 0;
 }
 function ksOpenCat(el, cat) {
   const label = el ? (el.querySelector('.ksc-label') || el).textContent.trim() : cat;
-  _ksCat = { cat, label };
-  document.getElementById('kcp-title').textContent = label;
-  document.getElementById('kcp-h1').textContent = label + ' in Kashmir';
-  ksRenderCat();
-  navTo('cat');
-  const sb = document.querySelector('#page-cat .scroll-body'); if (sb) sb.scrollTop = 0;
+  ksOpenList({ cat, label });
 }
+
+// ── Home extras: destinations, tour packages, rooms ──
+const KS_DESTS = [
+  { name: 'Pahalgam', note: 'Valleys & rivers', img: 'https://images.unsplash.com/photo-1701957494338-95527b753a7f?w=600&auto=format&fit=crop&q=70' },
+  { name: 'Sonamarg', note: 'Meadows & glaciers', img: 'https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=600&auto=format&fit=crop&q=70' },
+  { name: 'Dal Lake', note: 'Shikaras & houseboats', img: 'https://images.unsplash.com/photo-1715457573748-8e8a70b2c1be?w=600&auto=format&fit=crop&q=70' },
+  { name: 'Tulip Garden', note: 'Spring in Srinagar', img: 'https://images.unsplash.com/photo-1566837497312-7be7830ae9b1?w=600&auto=format&fit=crop&q=70' },
+  { name: 'Gulmarg', note: 'Snow & skiing', img: 'https://images.unsplash.com/photo-1651509094074-e8acaeb84d8f?w=600&auto=format&fit=crop&q=70' }
+];
+function ksRenderDestinations() {
+  const rail = document.getElementById('khx-dest-rail'); if (!rail || rail.children.length) return;
+  rail.innerHTML = KS_DESTS.map(d =>
+    `<button type="button" class="khx-dest" style="background-image:url('${d.img}')" onclick="ksOpenDest('${d.name}')" aria-label="Travel agencies for ${d.name}"><span><b>${d.name}</b><small>${d.note}</small></span></button>`
+  ).join('');
+}
+// Destination cards show the travel agencies who can plan a trip there
+function ksOpenDest(name) {
+  ksOpenList({ label: name, h1: 'Travel agencies for ' + name, filter: b => b.type === 'Travel Agency', tip: true });
+}
+let _ksPkData = null, _ksPkLoading = false;
+function ksPkCard(p) {
+  const esc = escapeHtml;
+  const isRoom = p.kind === 'room';
+  const dur = (p.nights || p.days) ? `${p.nights || 0}N / ${p.days || 0}D` : '';
+  const price = p.price ? `<b>₹${Number(p.price).toLocaleString('en-IN')}</b> ${esc(p.price_unit || (isRoom ? 'per night' : ''))}` : 'Ask for price';
+  const tag = isRoom ? (p.guests ? `Up to ${Number(p.guests)} guests` : 'Room') : (dur || 'Tour package');
+  return `<article class="khx-card" role="listitem" onclick="openBizDetail('${esc(p.biz_id)}')" aria-label="${esc(p.title)}">
+    <div class="khx-img">${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.title)}" loading="lazy"/>` : ''}<span class="khx-tag">${esc(tag)}</span></div>
+    <div class="khx-body"><div class="khx-name">${esc(p.title || '')}</div><div class="khx-by">${esc(p.biz_name || '')}</div><div class="khx-price">${price}</div></div>
+  </article>`;
+}
+function ksRenderPkRails() {
+  if (!_ksPkData) return;
+  const ok = _ksPkData.filter(p => p.image_url && p.title);
+  const byNew = (a, b) => ((b.updated_at && b.updated_at.seconds) || 0) - ((a.updated_at && a.updated_at.seconds) || 0);
+  const perBiz = (list) => { const n = {}; return list.filter(p => (n[p.biz_id] = (n[p.biz_id] || 0) + 1) <= 2); };
+  const pk = perBiz(ok.filter(p => p.kind !== 'room').sort(byNew)).slice(0, 10);
+  const rm = perBiz(ok.filter(p => p.kind === 'room').sort(byNew)).slice(0, 10);
+  const put = (sec, rail, list) => {
+    const S = document.getElementById(sec), R = document.getElementById(rail); if (!S || !R) return;
+    S.style.display = list.length ? '' : 'none';
+    R.innerHTML = list.map(ksPkCard).join('');
+  };
+  put('khx-pk', 'khx-pk-rail', pk);
+  put('khx-rm', 'khx-rm-rail', rm);
+}
+async function ksLoadPackages() {
+  if (_ksPkData) { ksRenderPkRails(); return; }
+  if (_ksPkLoading || !window._db || !window._collections) return;
+  _ksPkLoading = true;
+  ['khx-pk', 'khx-rm'].forEach(id => { const S = document.getElementById(id); const R = document.getElementById(id + '-rail');
+    if (S && R && !R.children.length) { S.style.display = ''; R.innerHTML = '<div class="skel khx-skel"></div><div class="skel khx-skel"></div>'; } });
+  try {
+    const { getDocs, collection, query, where, limit } = window._collections;
+    const snap = await getDocs(query(collection(window._db, 'packages'), where('status', '==', 'live'), limit(60)));
+    _ksPkData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (e) { console.warn('home packages:', e.message); _ksPkData = []; }
+  _ksPkLoading = false;
+  ksRenderPkRails();
+}
+let _ksHxT = 0;
+function ksHomeExtras() { clearTimeout(_ksHxT); _ksHxT = setTimeout(() => { ksRenderDestinations(); ksLoadPackages(); }, 60); }
+document.querySelectorAll('.khx-rail').forEach(r => r.addEventListener('wheel', function (e) {
+  if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && this.scrollWidth > this.clientWidth) { e.preventDefault(); this.scrollLeft += e.deltaY; }
+}, { passive: false }));
 function filterCat(el, cat) {
   document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
   el.classList.add('active'); currentCatFilter = cat;
@@ -3157,7 +3273,7 @@ function getVerifyBadgeHtml(b) {
 }
 
 function renderBizList(containerId, bizList) {
-  if (containerId === 'home-biz-list' && _ksCat && currentPage === 'cat') setTimeout(ksRenderCat, 0);
+  if (containerId === 'home-biz-list') { if (_ksCat && currentPage === 'cat') setTimeout(ksRenderCat, 0); ksHomeExtras(); }
   const container = document.getElementById(containerId);
   if (!bizList?.length) { container.innerHTML='<div class="empty-state"><div class="empty-icon" style="display:flex;align-items:center;justify-content:center;color:var(--gray300)"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg></div><h3>No Kashmir Stays found</h3><p>Be the first to create your Kashmir Stay in Srinagar!</p></div>'; return; }
   const cards = bizList.map(b => {
