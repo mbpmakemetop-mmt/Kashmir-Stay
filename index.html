@@ -586,7 +586,8 @@
       </div>
     </section>
 
-  <!-- ══ SPOTLIGHT SECTION ══ -->
+  <!-- ══ SPOTLIGHT SECTION (also moved onto category / destination pages) ══ -->
+    <div id="ksf-home-slot" hidden></div>
     <section class="spotlight-section ksf" id="spotlight-section" style="display:none" aria-label="Featured businesses">
       <div class="ksf-head">
         <h2 class="ksf-title"><span class="ksf-crown" aria-hidden="true">👑</span>Featured in Kashmir</h2>
@@ -639,6 +640,7 @@
   <header class="top-header"><button class="back-btn" onclick="navBack()" aria-label="Go back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button><div class="title" id="kcp-title">Category</div><div class="spacer"></div></header>
   <div class="scroll-body">
     <div class="kcp-intro"><h1 id="kcp-h1">Category</h1><p id="kcp-count">Verified listings across Kashmir</p></div>
+    <div id="kcp-spot-slot" hidden></div>
     <div id="kcp-tip" style="display:none;padding:0 16px 12px"><div class="ks-tip"><b>Tip:</b> Book your full Kashmir trip through a travel agent.</div></div>
     <div class="section" style="padding-top:0"><div id="cat-biz-list" role="list"></div></div>
   </div>
@@ -1977,6 +1979,7 @@ function showAuth(view) {
 function navTo(page, fromPopState) {
   const target = document.getElementById('page-' + page);
   if (!target) { showToast('Page coming soon!'); return; }
+  ksPlaceSpotlight(page);
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   target.classList.add('active');
   document.querySelectorAll('.nav-item[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === page));
@@ -3175,6 +3178,15 @@ function ksOpenCat(el, cat) {
   ksOpenList({ cat, label });
 }
 
+// Spotlight shows on the home page AND on every category / destination page:
+// the one carousel moves to whichever of those pages is open.
+function ksPlaceSpotlight(page) {
+  const sec = document.getElementById('spotlight-section'); if (!sec) return;
+  const slot = document.getElementById(page === 'cat' ? 'kcp-spot-slot' : 'ksf-home-slot');
+  if (!slot || (page !== 'cat' && page !== 'home')) return;
+  if (sec.previousElementSibling !== slot) slot.after(sec);
+}
+
 // ── Home extras: destinations, tour packages, rooms ──
 const KS_DESTS = [
   { name: 'Pahalgam', note: 'Valleys & rivers', img: 'https://images.unsplash.com/photo-1701957494338-95527b753a7f?w=600&auto=format&fit=crop&q=70' },
@@ -3229,7 +3241,17 @@ async function ksLoadPackages() {
   try {
     const { getDocs, collection, query, where, limit } = window._collections;
     const snap = await getDocs(query(collection(window._db, 'packages'), where('status', '==', 'live'), limit(60)));
-    _ksPkData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    // Only show packages / rooms of businesses that are still approved.
+    // A rejected or deleted business hides all its packages and rooms.
+    const ok = new Set((window.allBizData || []).filter(b => b.status === 'approved').map(b => b.id));
+    const { getDoc, doc } = window._collections;
+    const unknown = [...new Set(all.map(p => p.biz_id).filter(id => id && !ok.has(id)))];
+    await Promise.all(unknown.map(async id => {
+      try { const d = await getDoc(doc(window._db, 'businesses', id)); if (d.exists() && d.data().status === 'approved') ok.add(id); }
+      catch (_) { /* not readable = not public */ }
+    }));
+    _ksPkData = all.filter(p => ok.has(p.biz_id));
   } catch (e) { console.warn('home packages:', e.message); _ksPkData = []; }
   _ksPkLoading = false;
   ksRenderPkRails();
